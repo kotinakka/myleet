@@ -1,14 +1,12 @@
-class Solution{ 
-    public int maxProfit(int[] prices) { 
-        int max = 0; int left = 0; int right = 1;
-         while (right < prices.length) { 
-            if (prices[left] < prices[right]) {
-                 int profit = prices[right] - prices[left];
-                  if (profit > max) { 
-                    max = profit; 
-                    }
-                     }
-                     else {
-                         left = right; 
-                         } right++; }
-                      return max; } }
+class Solution {
+    public int maxProfit(int[] prices) {
+        int minPrice = Integer.MAX_VALUE; 
+        int maxProfit = 0;
+        for(int price:prices){
+            minPrice=Math.min(price,minPrice);
+            maxProfit=Math.max(price-minPrice,maxProfit);
+        }
+        return maxProfit;
+        
+    }
+}
