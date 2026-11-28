@@ -1,20 +1,14 @@
 class Solution {
-    public int diagonalSum(int[][] matrix) {
-        int row=matrix.length;
-        int col=matrix[0].length;
-        int[][] result= new int[col][row];
+    public int diagonalSum(int[][] mat) {
+        
         int sum=0;
-        for(int i=0;i<row;i++){
-            for(int j=0;j<col;j++){
-                if(i==j || i+j==row-1){
-                sum+=matrix[i][j];
-                }
+        int n=mat.length;
+        for (int i=0;i<n;i++){
+            sum+=mat[i][i];
+            if (i!=n-1-i){
+                sum+=mat[i][n-1-i];
             }
         }
-             
-
-        
         return sum;
-        
     }
 }
