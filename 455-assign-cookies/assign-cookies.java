@@ -4,10 +4,10 @@ class Solution {
         Arrays.sort(s);
         int i=0;
         int j=0;
-        int count=0;
+        
         while(j<s.length&& i<g.length){
             if(s[j]>=g[i]){
-                count++;
+                
                 i++;
                 j++;
 
@@ -16,7 +16,7 @@ class Solution {
                 j++;
             }
         }
-        return count;
+        return i;
         
     }
 }
