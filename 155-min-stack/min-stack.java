@@ -1,45 +1,39 @@
 class MinStack {
-    long min;
-    Stack<Long> stack;
+     Stack<Integer> st;
+    Stack<Integer> minst;
 
     public MinStack() {
-        stack=new Stack<>();
-        
+        st=new Stack();
+        minst=new Stack();
         
     }
     
-    public void push(long value) {
+    public void push(int value) {
 
-        if(stack.isEmpty()){
-            stack.push(value);
-            min =value;
+        if(st.isEmpty()||minst.peek()>=value){
+            minst.push(value);
         }
-        else if(value<min){
-            stack.push(2L*value-min);
-            min=value;
-        }
-        else{
-            stack.push(value);
-        }
+        st.push(value);
+        
     }
     
     public void pop() {
-        long popped=stack.pop();
-        if(popped<min){
-            min=2*min-popped;
+       int pp=st.pop();
+        if(pp==minst.peek()){
+            minst.pop();
         }
         
     }
     
     public int top() {
-        long curtop=stack.peek();
-        return (curtop<min)?(int)min:(int) curtop;
+       int tp=st.peek();
+       return tp;
         
     }
     
     public int getMin() {
+        return minst.peek();
         
-        return (int)min;
     }
 }
 
